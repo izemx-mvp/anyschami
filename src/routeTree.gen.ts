@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InfosPratiquesRouteImport } from './routes/infos-pratiques'
+import { Route as LeDocteurRouteImport } from './routes/le-docteur'
+import { Route as ConseilsSanteIndexRouteImport } from './routes/conseils-sante/index'
+import { Route as ConseilsSanteSlugRouteImport } from './routes/conseils-sante/$slug'
+import { Route as SoinsIndexRouteImport } from './routes/soins/index'
+import { Route as SoinsSlugRouteImport } from './routes/soins/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfosPratiquesRoute = InfosPratiquesRouteImport.update({
+  id: '/infos-pratiques',
+  path: '/infos-pratiques',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeDocteurRoute = LeDocteurRouteImport.update({
+  id: '/le-docteur',
+  path: '/le-docteur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConseilsSanteIndexRoute = ConseilsSanteIndexRouteImport.update({
+  id: '/conseils-sante/',
+  path: '/conseils-sante/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConseilsSanteSlugRoute = ConseilsSanteSlugRouteImport.update({
+  id: '/conseils-sante/$slug',
+  path: '/conseils-sante/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SoinsIndexRoute = SoinsIndexRouteImport.update({
+  id: '/soins/',
+  path: '/soins/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SoinsSlugRoute = SoinsSlugRouteImport.update({
+  id: '/soins/$slug',
+  path: '/soins/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/infos-pratiques': typeof InfosPratiquesRoute
+  '/le-docteur': typeof LeDocteurRoute
+  '/conseils-sante/$slug': typeof ConseilsSanteSlugRoute
+  '/soins/$slug': typeof SoinsSlugRoute
+  '/conseils-sante/': typeof ConseilsSanteIndexRoute
+  '/soins/': typeof SoinsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/infos-pratiques': typeof InfosPratiquesRoute
+  '/le-docteur': typeof LeDocteurRoute
+  '/conseils-sante/$slug': typeof ConseilsSanteSlugRoute
+  '/soins/$slug': typeof SoinsSlugRoute
+  '/conseils-sante': typeof ConseilsSanteIndexRoute
+  '/soins': typeof SoinsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/infos-pratiques': typeof InfosPratiquesRoute
+  '/le-docteur': typeof LeDocteurRoute
+  '/conseils-sante/$slug': typeof ConseilsSanteSlugRoute
+  '/soins/$slug': typeof SoinsSlugRoute
+  '/conseils-sante/': typeof ConseilsSanteIndexRoute
+  '/soins/': typeof SoinsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/infos-pratiques'
+    | '/le-docteur'
+    | '/conseils-sante/$slug'
+    | '/soins/$slug'
+    | '/conseils-sante/'
+    | '/soins/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/infos-pratiques'
+    | '/le-docteur'
+    | '/conseils-sante/$slug'
+    | '/soins/$slug'
+    | '/conseils-sante'
+    | '/soins'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/infos-pratiques'
+    | '/le-docteur'
+    | '/conseils-sante/$slug'
+    | '/soins/$slug'
+    | '/conseils-sante/'
+    | '/soins/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  InfosPratiquesRoute: typeof InfosPratiquesRoute
+  LeDocteurRoute: typeof LeDocteurRoute
+  ConseilsSanteSlugRoute: typeof ConseilsSanteSlugRoute
+  SoinsSlugRoute: typeof SoinsSlugRoute
+  ConseilsSanteIndexRoute: typeof ConseilsSanteIndexRoute
+  SoinsIndexRoute: typeof SoinsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infos-pratiques': {
+      id: '/infos-pratiques'
+      path: '/infos-pratiques'
+      fullPath: '/infos-pratiques'
+      preLoaderRoute: typeof InfosPratiquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/le-docteur': {
+      id: '/le-docteur'
+      path: '/le-docteur'
+      fullPath: '/le-docteur'
+      preLoaderRoute: typeof LeDocteurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conseils-sante/': {
+      id: '/conseils-sante/'
+      path: '/conseils-sante'
+      fullPath: '/conseils-sante/'
+      preLoaderRoute: typeof ConseilsSanteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conseils-sante/$slug': {
+      id: '/conseils-sante/$slug'
+      path: '/conseils-sante/$slug'
+      fullPath: '/conseils-sante/$slug'
+      preLoaderRoute: typeof ConseilsSanteSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soins/': {
+      id: '/soins/'
+      path: '/soins'
+      fullPath: '/soins/'
+      preLoaderRoute: typeof SoinsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soins/$slug': {
+      id: '/soins/$slug'
+      path: '/soins/$slug'
+      fullPath: '/soins/$slug'
+      preLoaderRoute: typeof SoinsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  InfosPratiquesRoute: InfosPratiquesRoute,
+  LeDocteurRoute: LeDocteurRoute,
+  ConseilsSanteSlugRoute: ConseilsSanteSlugRoute,
+  SoinsSlugRoute: SoinsSlugRoute,
+  ConseilsSanteIndexRoute: ConseilsSanteIndexRoute,
+  SoinsIndexRoute: SoinsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
